@@ -1,0 +1,71 @@
+<Window x:Class="JailbreakUI.LoadingWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Jailbreak UI" 
+        Height="400" 
+        Width="600"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
+    
+    <Border CornerRadius="10" Background="#1A1A1A" BorderBrush="#333333" BorderThickness="1">
+        <Grid>
+            <Grid.Background>
+                <RadialGradientBrush>
+                    <GradientStop Color="#1A1A1A" Offset="0"/>
+                    <GradientStop Color="#2D1B69" Offset="0.5"/>
+                    <GradientStop Color="#1A1A1A" Offset="1"/>
+                </RadialGradientBrush>
+            </Grid.Background>
+            
+            <!-- Main Content -->
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <!-- Logo/Title -->
+                <TextBlock Text="JAILBREAK UI" 
+                          FontFamily="Segoe UI" 
+                          FontSize="36" 
+                          FontWeight="Bold" 
+                          Foreground="#FFFFFF" 
+                          HorizontalAlignment="Center" 
+                          Margin="0,0,0,20">
+                    <TextBlock.Effect>
+                        <DropShadowEffect Color="#FF00FF" BlurRadius="10" ShadowDepth="0"/>
+                    </TextBlock.Effect>
+                </TextBlock>
+                
+                <!-- Subtitle -->
+                <TextBlock Text="Modern iOS Jailbreak Tool" 
+                          FontFamily="Segoe UI" 
+                          FontSize="16" 
+                          Foreground="#CCCCCC" 
+                          HorizontalAlignment="Center" 
+                          Margin="0,0,0,40"/>
+                
+                <!-- Loading Animation -->
+                <Grid Width="200" Height="4" Margin="0,0,0,20">
+                    <Border Background="#333333" CornerRadius="2"/>
+                    <Border x:Name="LoadingBar" 
+                           Background="#FF00FF" 
+                           CornerRadius="2" 
+                           HorizontalAlignment="Left" 
+                           Width="0">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#FF00FF" BlurRadius="5" ShadowDepth="0"/>
+                        </Border.Effect>
+                    </Border>
+                </Grid>
+                
+                <!-- Loading Text -->
+                <TextBlock x:Name="LoadingText" 
+                          Text="Initializing..." 
+                          FontFamily="Segoe UI" 
+                          FontSize="14" 
+                          Foreground="#CCCCCC" 
+                          HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>
+

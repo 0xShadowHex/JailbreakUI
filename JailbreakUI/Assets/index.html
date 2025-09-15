@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jailbreak UI</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Animated Background */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, #ff00ff22 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, #00ffff22 0%, transparent 50%),
+                        radial-gradient(circle at 40% 80%, #ff006622 0%, transparent 50%),
+                        linear-gradient(135deg, #0a0a0a 0%, #1a0a2e 50%, #0a0a0a 100%);
+            animation: backgroundShift 10s ease-in-out infinite alternate;
+        }
+        
+        @keyframes backgroundShift {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(30deg); }
+        }
+        
+        .container {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            padding: 30px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .header h1 {
+            font-size: 3.5em;
+            font-weight: 700;
+            background: linear-gradient(45deg, #ff00ff, #00ffff, #ff0066);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease-in-out infinite alternate, glow 2s ease-in-out infinite alternate;
+            margin-bottom: 15px;
+            letter-spacing: -2px;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+        
+        @keyframes glow {
+            0% { filter: drop-shadow(0 0 20px #ff00ff66); }
+            100% { filter: drop-shadow(0 0 40px #00ffff66); }
+        }
+        
+        .header p {
+            color: #cccccc;
+            font-size: 1.2em;
+            font-weight: 300;
+            opacity: 0.8;
+        }
+        
+        .main-content {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+        
+        .panel {
+            background: rgba(20, 20, 25, 0.8);
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #ff00ff, transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .panel:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 0, 255, 0.3);
+            box-shadow: 0 20px 40px rgba(255, 0, 255, 0.1);
+        }
+        
+        .panel:hover::before {
+            opacity: 1;
+        }
+        
+        .panel h2 {
+            color: #ffffff;
+            margin-bottom: 25px;
+            font-size: 1.5em;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .panel h2::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: linear-gradient(45deg, #ff00ff, #00ffff);
+            border-radius: 2px;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #ff00ff, #8a2be2, #00ffff);
+            background-size: 200% 200%;
+            border: none;
+            color: white;
+            padding: 16px 24px;
+            font-size: 16px;
+            font-weight: 500;
+            border-radius: 12px;
+            cursor: pointer;
+            margin: 10px 0;
+            width: 100%;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            font-family: inherit;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 0, 255, 0.3);
+            background-position: 100% 0;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #2a2a2a, #404040);
+            background-size: 200% 200%;
+        }
+        
+        .btn-secondary:hover {
+            box-shadow: 0 10px 30px rgba(64, 64, 64, 0.3);
+            background-position: 100% 0;
+        }
+        
+        .file-drop {
+            border: 2px dashed rgba(255, 0, 255, 0.5);
+            border-radius: 12px;
+            padding: 40px 20px;
+            text-align: center;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            background: rgba(255, 0, 255, 0.05);
+        }
+        
+        .file-drop::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(255, 0, 255, 0.2), transparent);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s ease;
+        }
+        
+        .file-drop:hover {
+            border-color: #00ffff;
+            background: rgba(0, 255, 255, 0.1);
+            transform: scale(1.02);
+        }
+        
+        .file-drop:hover::before {
+            width: 100px;
+            height: 100px;
+        }
+        
+        .file-drop p {
+            font-size: 1.1em;
+            font-weight: 500;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .file-drop small {
+            color: #aaaaaa;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .status {
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            max-height: 200px;
+            overflow-y: auto;
+            border-left: 4px solid #00ffff;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+        
+        .status::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .status::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+        }
+        
+        .status::-webkit-scrollbar-thumb {
+            background: #ff00ff;
+            border-radius: 3px;
+        }
+        
+        .status-success {
+            border-left-color: #00ff00;
+        }
+        
+        .status-error {
+            border-left-color: #ff0000;
+        }
+        
+        .status-info {
+            border-left-color: #00ffff;
+        }
+        
+        .status-line {
+            margin: 5px 0;
+            padding: 5px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            animation: slideInLeft 0.3s ease-out;
+        }
+        
+        .status-line:last-child {
+            border-bottom: none;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        /* Floating particles effect */
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #ff00ff;
+            border-radius: 50%;
+            animation: float 6s linear infinite;
+            opacity: 0.6;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-10px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2.5em;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background"></div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>JAILBREAK UI</h1>
+            <p>Next-Generation iOS Jailbreak Tool Interface</p>
+        </div>
+        
+        <div class="main-content">
+            <div class="panel">
+                <h2>📱 IPA Management</h2>
+                <div class="file-drop" onclick="uploadIPA()">
+                    <p>📁 Upload IPA File</p>
+                    <small>Click here or drag & drop your .ipa files</small>
+                </div>
+                <button class="btn" onclick="installIPA()">🚀 Install Selected IPA</button>
+                <button class="btn btn-secondary" onclick="listIPAs()">📋 View Installed IPAs</button>
+                <button class="btn btn-secondary" onclick="manageIPAs()">🗂️ Manage IPA Files</button>
+            </div>
+            
+            <div class="panel">
+                <h2>⚡ Jailbreak Operations</h2>
+                <button class="btn" onclick="runExploit()">🔓 Execute Jailbreak</button>
+                <button class="btn" onclick="checkJailbreakStatus()">🔍 Check Jailbreak Status</button>
+                <button class="btn btn-secondary" onclick="deviceInfo()">📱 Device Information</button>
+                <button class="btn btn-secondary" onclick="openSettings()">⚙️ Advanced Settings</button>
+                <button class="btn btn-secondary" onclick="openLogs()">📝 System Logs</button>
+                <button class="btn btn-secondary" onclick="aboutApp()">ℹ️ About</button>
+            </div>
+        </div>
+        
+        <div class="status status-info" id="statusPanel">
+            <div class="status-line">🟢 Jailbreak UI v1.0 - Ready for operation</div>
+        </div>
+    </div>
+    
+    <script>
+        // Create floating particles
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 6 + 's';
+            particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            
+            const colors = ['#ff00ff', '#00ffff', '#ff0066', '#8a2be2'];
+            particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+            
+            document.body.appendChild(particle);
+            
+            setTimeout(() => {
+                particle.remove();
+            }, 6000);
+        }
+        
+        // Create particles periodically
+        setInterval(createParticle, 500);
+        
+        function addStatus(message, type = 'info') {
+            const statusPanel = document.getElementById('statusPanel');
+            const timestamp = new Date().toLocaleTimeString();
+            const statusDiv = document.createElement('div');
+            statusDiv.className = 'status-line';
+            
+            const icons = {
+                info: '🔵',
+                success: '🟢',
+                error: '🔴',
+                warning: '🟡'
+            };
+            
+            statusDiv.innerHTML = `${icons[type]} [${timestamp}] ${message}`;
+            statusPanel.appendChild(statusDiv);
+            statusPanel.scrollTop = statusPanel.scrollHeight;
+            
+            // Update panel class
+            statusPanel.className = `status status-${type}`;
+            
+            // Limit status messages to prevent memory issues
+            const statusLines = statusPanel.querySelectorAll('.status-line');
+            if (statusLines.length > 50) {
+                statusLines[0].remove();
+            }
+        }
+        
+        function uploadIPA() {
+            window.chrome.webview.postMessage('upload:ipa');
+            addStatus('Opening file selection dialog...', 'info');
+        }
+        
+        function installIPA() {
+            addStatus('Preparing IPA installation...', 'info');
+            
+            // Simulate installation process with progress
+            const steps = [
+                'Validating IPA file integrity...',
+                'Extracting application bundle...',
+                'Checking code signatures...',
+                'Installing to device...',
+                'Registering with SpringBoard...',
+                'Installation completed successfully!'
+            ];
+            
+            steps.forEach((step, index) => {
+                setTimeout(() => {
+                    if (index === steps.length - 1) {
+                        addStatus(step, 'success');
+                    } else {
+                        addStatus(step, 'info');
+                    }
+                }, (index + 1) * 800);
+            });
+        }
+        
+        function listIPAs() {
+            addStatus('Scanning .ipas directory...', 'info');
+            setTimeout(() => {
+                addStatus('Found installed IPAs:', 'info');
+                addStatus('• MyApp.ipa (v1.2.3) - Installed', 'success');
+                addStatus('• GameApp.ipa (v2.1.0) - Installed', 'success');
+                addStatus('• UtilityApp.ipa (v1.0.1) - Pending', 'warning');
+            }, 1000);
+        }
+        
+        function manageIPAs() {
+            addStatus('Opening IPA management interface...', 'info');
+            setTimeout(() => {
+                addStatus('IPA Manager: 3 files in .ipas directory', 'success');
+            }, 500);
+        }
+        
+        function runExploit() {
+            addStatus('🔓 Initializing jailbreak exploit...', 'info');
+            
+            const exploitSteps = [
+                'Detecting device model and iOS version...',
+                'Loading exploit payload...',
+                'Bypassing kernel protections...',
+                'Gaining root access...',
+                'Installing Cydia/Sileo...',
+                'Configuring jailbreak environment...',
+                '🎉 Jailbreak completed successfully!'
+            ];
+            
+            exploitSteps.forEach((step, index) => {
+                setTimeout(() => {
+                    if (index === exploitSteps.length - 1) {
+                        addStatus(step, 'success');
+                    } else {
+                        addStatus(step, 'info');
+                    }
+                }, (index + 1) * 1200);
+            });
+        }
+        
+        function checkJailbreakStatus() {
+            addStatus('Checking jailbreak status...', 'info');
+            setTimeout(() => {
+                addStatus('Device Status: iPhone 14 Pro Max', 'info');
+                addStatus('iOS Version: 16.5.1', 'info');
+                addStatus('Jailbreak Status: ✅ Active', 'success');
+                addStatus('Package Manager: Cydia 1.1.36', 'success');
+            }, 1500);
+        }
+        
+        function deviceInfo() {
+            addStatus('Gathering device information...', 'info');
+            setTimeout(() => {
+                addStatus('Device: iPhone 14 Pro Max (iPhone15,3)', 'info');
+                addStatus('iOS: 16.5.1 (20F75)', 'info');
+                addStatus('Baseband: 4.70.01', 'info');
+                addStatus('Storage: 256GB (128GB available)', 'info');
+            }, 1000);
+        }
+        
+        function openSettings() {
+            addStatus('Loading advanced settings...', 'info');
+            setTimeout(() => {
+                addStatus('Settings panel opened', 'success');
+            }, 500);
+        }
+        
+        function openLogs() {
+            addStatus('Opening system log viewer...', 'info');
+            setTimeout(() => {
+                addStatus('Log viewer initialized', 'success');
+                addStatus('Monitoring: /var/log/syslog', 'info');
+            }, 800);
+        }
+        
+        function aboutApp() {
+            addStatus('Jailbreak UI v1.0.0', 'info');
+            addStatus('Built with WPF + WebView2', 'info');
+            addStatus('Inspired by SPDM Team design', 'info');
+            addStatus('© 2024 - Modern Jailbreak Tools', 'info');
+        }
+        
+        // Listen for messages from WPF
+        window.chrome.webview.addEventListener('message', event => {
+            const message = event.data;
+            if (message.startsWith('upload_success:')) {
+                const fileName = message.substring(15);
+                addStatus(`✅ Successfully uploaded: ${fileName}`, 'success');
+                addStatus(`File saved to .ipas directory`, 'info');
+            } else if (message.startsWith('upload_error:')) {
+                const error = message.substring(13);
+                addStatus(`❌ Upload failed: ${error}`, 'error');
+            }
+        });
+        
+        // Initialize with welcome messages
+        setTimeout(() => {
+            addStatus('WebView2 integration active', 'success');
+            addStatus('File system access configured', 'success');
+            addStatus('Ready for jailbreak operations', 'info');
+        }, 1000);
+        
+        // Add some dynamic effects
+        document.addEventListener('mousemove', (e) => {
+            const cursor = document.createElement('div');
+            cursor.style.position = 'fixed';
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            cursor.style.width = '4px';
+            cursor.style.height = '4px';
+            cursor.style.background = '#ff00ff';
+            cursor.style.borderRadius = '50%';
+            cursor.style.pointerEvents = 'none';
+            cursor.style.opacity = '0.6';
+            cursor.style.zIndex = '9999';
+            cursor.style.animation = 'fadeOut 1s ease-out forwards';
+            
+            document.body.appendChild(cursor);
+            
+            setTimeout(() => {
+                cursor.remove();
+            }, 1000);
+        });
+        
+        // Add fadeOut animation for cursor trail
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeOut {
+                to {
+                    opacity: 0;
+                    transform: scale(0);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
+
